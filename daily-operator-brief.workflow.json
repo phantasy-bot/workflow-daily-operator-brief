@@ -1,0 +1,62 @@
+{
+  "id": "daily-operator-brief",
+  "name": "Daily Operator Brief",
+  "description": "Generate a daily operating summary across publishing, approvals, and system health.",
+  "entryNodeId": "trigger-1",
+  "nodes": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "label": "Scheduled Start",
+      "config": {
+        "event": "cron",
+        "schedule": "0 9 * * *"
+      }
+    },
+    {
+      "id": "summary-1",
+      "kind": "message",
+      "label": "Summarize",
+      "config": {
+        "content": "Summarize today's publishing queue, pending approvals, open incidents, and operator follow-ups."
+      }
+    },
+    {
+      "id": "issues-1",
+      "kind": "branch",
+      "label": "Issues Present?",
+      "config": {
+        "condition": "summary-1.content != \"\""
+      }
+    },
+    {
+      "id": "notify-1",
+      "kind": "message",
+      "label": "Notify Operator",
+      "config": {
+        "content": "Send the operator brief to Notifications and the Operations workspace. Summary: {{summary-1.content}}."
+      }
+    },
+    {
+      "id": "clear-1",
+      "kind": "message",
+      "label": "Clear Run",
+      "config": {
+        "content": "Record a clean daily brief with no urgent follow-up."
+      }
+    }
+  ],
+  "edges": [
+    { "from": "trigger-1", "to": "summary-1" },
+    { "from": "summary-1", "to": "issues-1" },
+    { "from": "issues-1", "to": "notify-1", "condition": "issues-1.result == true" },
+    { "from": "issues-1", "to": "clear-1", "condition": "default" }
+  ],
+  "metadata": {
+    "workspace": "automations",
+    "extensionKind": "automation",
+    "category": "operations",
+    "audience": "flagship",
+    "schedule": "daily"
+  }
+}

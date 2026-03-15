@@ -1,0 +1,9 @@
+{
+  "name": "daily-operator-brief",
+  "displayName": "Daily Operator Brief",
+  "description": "Generate a daily operating summary across publishing, approvals, and system health.",
+  "author": "Phantasy Team",
+  "version": "1.0.0",
+  "category": "operations",
+  "tags": ["operations", "daily", "briefing", "notifications"]
+}
