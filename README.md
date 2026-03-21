@@ -2,6 +2,7 @@
 
 Generate a daily operating summary across publishing, approvals, and system health.
 
+Package: `@phantasy/workflow-daily-operator-brief`
 Type: `workflow`
 Workspace: `automations`
 Extension kind: `automation`
@@ -11,7 +12,7 @@ Phase: `source-extracted`
 ## Install
 
 ```bash
-git clone https://github.com/phantasy-bot/workflow-daily-operator-brief.git workflows/daily-operator-brief
+phantasy extensions install workflow daily-operator-brief
 ```
 
 ## Status

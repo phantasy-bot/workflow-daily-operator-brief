@@ -14,6 +14,6 @@ This repo now receives a true source payload from the Phantasy monorepo. Keep re
 ## Install
 
 ```bash
-git clone https://github.com/phantasy-bot/workflow-daily-operator-brief.git workflows/daily-operator-brief
+phantasy extensions install workflow daily-operator-brief
 ```
 

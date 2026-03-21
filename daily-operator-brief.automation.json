@@ -1,0 +1,7 @@
+{
+  "mode": "cron",
+  "cron": "0 9 * * *",
+  "timezone": "America/New_York",
+  "enabled": false,
+  "maxSteps": 6
+}
