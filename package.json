@@ -1,0 +1,45 @@
+{
+  "name": "@phantasy/workflow-daily-operator-brief",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Generate a daily operating summary across publishing, approvals, and system health.",
+  "license": "MIT",
+  "files": [
+    "daily-operator-brief.automation.json",
+    "daily-operator-brief.workflow.json",
+    "daily-operator-brief.workflow.metadata.json",
+    "README.md",
+    "STATUS.md",
+    "SYNC_MANIFEST.json",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "keywords": [
+    "phantasy",
+    "workflow",
+    "daily-operator-brief",
+    "operations",
+    "daily",
+    "briefing",
+    "notifications"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phantasy-bot/workflow-daily-operator-brief"
+  },
+  "homepage": "https://github.com/phantasy-bot/workflow-daily-operator-brief",
+  "publishConfig": {
+    "access": "public"
+  },
+  "phantasy": {
+    "kind": "workflow",
+    "workspace": "automations",
+    "extensionKind": "automation",
+    "workflowRoot": ".",
+    "workflowFiles": [
+      "daily-operator-brief.automation.json",
+      "daily-operator-brief.workflow.json",
+      "daily-operator-brief.workflow.metadata.json"
+    ]
+  }
+}
